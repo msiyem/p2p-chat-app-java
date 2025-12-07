@@ -12,7 +12,9 @@ public class ChatApp extends JFrame {
     private JButton connectBtn;
     private JButton startServerBtn;
 
+
     private Connection connection;
+    private String username = "Unknown";
 
     public ChatApp() {
         setTitle("P2P Chat App");
@@ -32,6 +34,8 @@ public class ChatApp extends JFrame {
         sendBtn = new JButton("Send");
 
         sendBtn.addActionListener(e -> sendMessage());
+        inputField.addActionListener(e -> sendMessage());   // Enter press = send message
+
 
         bottom.add(inputField, BorderLayout.CENTER);
         bottom.add(sendBtn, BorderLayout.EAST);
@@ -54,6 +58,12 @@ public class ChatApp extends JFrame {
     }
 
     private void startServer() {
+
+        String name=JOptionPane.showInputDialog(this,"Enter your username:");
+        if(name!=null && !name.trim().isEmpty()){
+            username = name.trim();
+        }
+
         String portStr = JOptionPane.showInputDialog(this, "Enter port to start server:");
         int port = Integer.parseInt(portStr);
 
@@ -66,7 +76,7 @@ public class ChatApp extends JFrame {
         });
 
         server.start();
-        addMessage("✔ Server started...");
+        addMessage("✔ Server started as "+username+" ...");
     }
 
     private void connectToPeer() {
@@ -97,7 +107,7 @@ public class ChatApp extends JFrame {
         String msg = inputField.getText().trim();
         if (msg.isEmpty()) return;
 
-        connection.sendMessage("Me: " + msg);
+        connection.sendMessage(username+": " + msg);
         addMessage("Me: " + msg);
 
         inputField.setText("");
